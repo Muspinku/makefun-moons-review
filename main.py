@@ -15,6 +15,7 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
     data = ENTRY.encode("utf-8")
+    assert len(data) == 129, "entry length changed"
     assert 1 <= len(data) <= 140, "entry must be 1-140 bytes"
     assert ENTRY == ENTRY.strip(), "no leading/trailing whitespace"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "single line only"
