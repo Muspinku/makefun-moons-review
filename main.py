@@ -8,6 +8,8 @@ The champion line is 129 characters, one sentence, ASCII only.
 import os
 
 ENTRY = "Four billion years as their landlord, pulling the tides and steadying the tilt, and the rent is still four billion years overdue."
+# The champion line is frozen at this exact byte count; any drift means it was altered.
+EXPECTED_CHAMPION_LENGTH = 129
 
 
 def main() -> None:
@@ -15,7 +17,7 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
     data = ENTRY.encode("utf-8")
-    assert len(data) == 129, "entry length changed"
+    assert len(data) == EXPECTED_CHAMPION_LENGTH, "champion line no longer matches its frozen length"
     assert 1 <= len(data) <= 140, "entry must be 1-140 bytes"
     assert ENTRY == ENTRY.strip(), "no leading/trailing whitespace"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "single line only"
